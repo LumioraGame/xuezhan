@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.emsdk/
+.build/
+src/generated/
+test-results/
+playwright-report/
