@@ -10,7 +10,7 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_library(cw_bridge STATIC cw_api.cpp snapshot.cpp
+add_library(cw_bridge OBJECT cw_api.cpp snapshot.cpp
     "${core}/Sim/SimTypes.cpp" "${core}/Sim/Simulation.cpp"
     "${core}/Sim/SimulationCommands.cpp" "${core}/Sim/SimChampion.cpp"
     "${core}/Sim/SimAI.cpp" "${harness}/JsonDataLoader.cpp")
