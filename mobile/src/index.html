@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3e6cf">
+  <title>Lanes — prototype</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="game">
+    <header class="status">
+      <div class="panel base own"><small>Your base</small><b id="own-hp"></b><meter id="own-meter" aria-label="Your base health"></meter></div>
+      <div class="panel treasury"><small>Gold</small><b data-testid="hud-gold">–</b></div>
+      <div class="panel experience"><div><small id="era">Era</small><b id="xp"></b></div><progress id="xp-meter" aria-label="Experience to evolve"></progress></div>
+      <div class="panel clock"><small>Time</small><b id="timer">0:00</b></div>
+      <div class="panel base enemy"><small>Enemy base</small><b id="enemy-hp"></b><meter id="enemy-meter" aria-label="Enemy base health"></meter></div>
+      <button data-testid="pause" aria-label="Pause" class="pause"><i></i></button>
+    </header>
+    <section class="field" aria-label="Battlefield">
+      <canvas aria-label="Full lane with your base on the left and the enemy base on the right"></canvas>
+      <output id="fps" hidden></output>
+    </section>
+    <footer>
+      <section class="commands" aria-label="Train units">
+        <div class="group-label"><span>Train units</span><span id="queue"></span></div>
+        <div class="cards train">
+          <button data-testid="train-0"></button><button data-testid="train-1"></button><button data-testid="train-2"></button>
+        </div>
+      </section>
+      <section class="commands" aria-label="Base upgrades">
+        <div class="group-label">Base upgrades</div>
+        <div class="cards">
+          <button data-testid="turret"></button><button data-testid="evolve"></button>
+        </div>
+      </section>
+    </footer>
+  </main>
+  <section class="overlay" data-testid="title-overlay"><article><h1></h1><p>Train units, evolve your base and break the enemy line.</p><button data-testid="start" disabled>Start</button></article></section>
+  <section class="overlay" data-testid="pause-overlay" hidden><article><h2>Paused</h2><button data-testid="resume">Resume</button></article></section>
+  <section class="overlay" data-testid="result-overlay" hidden><article><h2 id="result"></h2><button data-testid="play-again">Play again</button></article></section>
+  <section data-testid="rotate-prompt"><div class="phone" aria-hidden="true"></div><h2>Rotate to landscape</h2></section>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

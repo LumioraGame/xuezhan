@@ -1,0 +1,27 @@
+{
+  "name": "xuezhan-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:native": "cmake -S sim -B .build/native -DCMAKE_BUILD_TYPE=Release && cmake --build .build/native -j && ctest --test-dir .build/native --output-on-failure",
+    "build:wasm": "bash scripts/build-wasm.sh",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run tests/unit",
+    "test:parity": "node tests/parity.mjs",
+    "test:e2e": "playwright test",
+    "screenshots": "playwright test --config=playwright.screenshots.ts",
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-assets.mjs",
+    "preview": "node scripts/preview.mjs",
+    "check": "bash scripts/check.sh"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "22.20.7",
+    "typescript": "5.9.3",
+    "vitest": "3.2.6"
+  }
+}
